@@ -231,6 +231,12 @@
                     <div class="lg:col-span-2 bg-slate-50 p-6 rounded-xl border border-slate-200 h-fit">
                         <div class="space-y-6">
                             <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">Gemini API Key</label>
+                                <input type="password" id="apiKeyInput" placeholder="Paste your API Key here" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-purple-500 focus:border-purple-500 shadow-sm mb-1">
+                                <p class="text-xs text-slate-500">Key is saved locally in your browser.</p>
+                            </div>
+
+                            <div>
                                 <label class="block text-sm font-semibold text-slate-700 mb-2">What do you need?</label>
                                 <select id="aiTask" class="w-full p-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-purple-500 focus:border-purple-500 shadow-sm">
                                     <option value="ad">Facebook Ad Copy (Visual Focus)</option>
@@ -359,7 +365,7 @@
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-8">
         <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
-            <p>&copy; 2024 BarakaWash Strategic Planning. Generated for business analysis.</p>
+            <p>&copy; 2026 BarakaWash Strategic Planning. Generated for business analysis.</p>
         </div>
     </footer>
 
@@ -433,8 +439,25 @@
 
         // --- GEMINI AI IMPLEMENTATION ---
         
+        // Load API Key on start
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedKey = localStorage.getItem('gemini_api_key');
+            if(savedKey && document.getElementById('apiKeyInput')) {
+                document.getElementById('apiKeyInput').value = savedKey;
+            }
+        });
+
         async function generateAIContent() {
-            const apiKey = ""; // API Key injected by environment
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const apiKey = apiKeyInput.value.trim();
+
+            if (!apiKey) {
+                alert("Please enter a valid Gemini API Key.");
+                apiKeyInput.focus();
+                return;
+            }
+            localStorage.setItem('gemini_api_key', apiKey);
+
             const task = document.getElementById('aiTask').value;
             const service = document.getElementById('aiService').value || "General Pressure Washing";
             const offer = document.getElementById('aiOffer').value || "Free Quote";
